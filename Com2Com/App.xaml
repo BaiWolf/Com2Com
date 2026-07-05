@@ -1,9 +1,8 @@
-﻿<Application x:Class="Com2Com.App"
+<Application x:Class="Com2Com.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:Com2Com"
-             StartupUri="MainWindow.xaml">
+             Startup="Application_Startup"
+             ThemeMode="System">
     <Application.Resources>
-         
     </Application.Resources>
 </Application>

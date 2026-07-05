@@ -4,8 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:Com2Com.ViewModels"
+        xmlns:res="clr-namespace:Com2Com"
         mc:Ignorable="d"
-        Title="串口转发工具 - Com2Com" Height="650" Width="900"
+        Title="" Height="650" Width="900"
         WindowStartupLocation="CenterScreen"
         Icon="/Com2Com;component/com2comIco.ico">
     <Window.Resources>
@@ -38,7 +39,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- 串口1配置 -->
-            <Border Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="10">
+            <Border Grid.Column="0" BorderThickness="1" CornerRadius="4" Padding="10">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                         <Ellipse Width="12" Height="12" Margin="0,0,8,0">
@@ -53,7 +54,7 @@
                                 </Style>
                             </Ellipse.Style>
                         </Ellipse>
-                        <TextBlock Text="串口 1" FontWeight="Bold" FontSize="14"/>
+                        <TextBlock Text="{x:Static res:Strings.Port1}" FontWeight="Bold" FontSize="14"/>
                     </StackPanel>
 
                     <Grid>
@@ -75,40 +76,40 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="端口：" Style="{StaticResource Label}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static res:Strings.Port}" Style="{StaticResource Label}"/>
                         <ComboBox Grid.Row="0" Grid.Column="1"
                                   ItemsSource="{Binding AvailablePorts}"
                                   SelectedItem="{Binding Port1Config.PortName}"
                                   HorizontalAlignment="Stretch"/>
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="波特率：" Style="{StaticResource Label}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{x:Static res:Strings.BaudRate}" Style="{StaticResource Label}"/>
                         <ComboBox Grid.Row="2" Grid.Column="1"
                                   ItemsSource="{Binding BaudRates}"
                                   SelectedItem="{Binding Port1Config.BaudRate}"
                                   HorizontalAlignment="Stretch"/>
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="数据位：" Style="{StaticResource Label}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{x:Static res:Strings.DataBits}" Style="{StaticResource Label}"/>
                         <ComboBox Grid.Row="4" Grid.Column="1"
                                   ItemsSource="{Binding DataBitsOptions}"
                                   SelectedItem="{Binding Port1Config.DataBits}"
                                   HorizontalAlignment="Stretch"/>
 
-                        <TextBlock Grid.Row="6" Grid.Column="0" Text="校验位：" Style="{StaticResource Label}"/>
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="{x:Static res:Strings.Parity}" Style="{StaticResource Label}"/>
                         <ComboBox Grid.Row="6" Grid.Column="1"
                                   ItemsSource="{Binding ParityOptions}"
                                   SelectedItem="{Binding Port1Parity}"
                                   HorizontalAlignment="Stretch"/>
 
-                        <TextBlock Grid.Row="8" Grid.Column="0" Text="停止位：" Style="{StaticResource Label}"/>
+                        <TextBlock Grid.Row="8" Grid.Column="0" Text="{x:Static res:Strings.StopBits}" Style="{StaticResource Label}"/>
                         <ComboBox Grid.Row="8" Grid.Column="1"
                                   ItemsSource="{Binding StopBitsOptions}"
                                   SelectedItem="{Binding Port1StopBits}"
                                   HorizontalAlignment="Stretch"/>
 
                         <StackPanel Grid.Row="10" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center">
-                            <Button Content="打开串口" Width="80" Height="28" Margin="0,0,8,0"
+                            <Button Content="{x:Static res:Strings.OpenPort}" MinWidth="100" Height="32" Margin="0,0,8,0"
                                     Command="{Binding OpenPort1Command}"/>
-                            <Button Content="关闭串口" Width="80" Height="28"
+                            <Button Content="{x:Static res:Strings.ClosePort}" MinWidth="100" Height="32"
                                     Command="{Binding ClosePort1Command}"/>
                         </StackPanel>
                     </Grid>
@@ -116,7 +117,7 @@
             </Border>
 
             <!-- 串口2配置 -->
-            <Border Grid.Column="2" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="10">
+            <Border Grid.Column="2" BorderThickness="1" CornerRadius="4" Padding="10">
                 <StackPanel>
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
                         <Ellipse Width="12" Height="12" Margin="0,0,8,0">
@@ -131,7 +132,7 @@
                                 </Style>
                             </Ellipse.Style>
                         </Ellipse>
-                        <TextBlock Text="串口 2" FontWeight="Bold" FontSize="14"/>
+                        <TextBlock Text="{x:Static res:Strings.Port2}" FontWeight="Bold" FontSize="14"/>
                     </StackPanel>
 
                     <Grid>
@@ -153,40 +154,40 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="端口：" Style="{StaticResource Label}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static res:Strings.Port}" Style="{StaticResource Label}"/>
                         <ComboBox Grid.Row="0" Grid.Column="1"
                                   ItemsSource="{Binding AvailablePorts}"
                                   SelectedItem="{Binding Port2Config.PortName}"
                                   HorizontalAlignment="Stretch"/>
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="波特率：" Style="{StaticResource Label}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{x:Static res:Strings.BaudRate}" Style="{StaticResource Label}"/>
                         <ComboBox Grid.Row="2" Grid.Column="1"
                                   ItemsSource="{Binding BaudRates}"
                                   SelectedItem="{Binding Port2Config.BaudRate}"
                                   HorizontalAlignment="Stretch"/>
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="数据位：" Style="{StaticResource Label}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{x:Static res:Strings.DataBits}" Style="{StaticResource Label}"/>
                         <ComboBox Grid.Row="4" Grid.Column="1"
                                   ItemsSource="{Binding DataBitsOptions}"
                                   SelectedItem="{Binding Port2Config.DataBits}"
                                   HorizontalAlignment="Stretch"/>
 
-                        <TextBlock Grid.Row="6" Grid.Column="0" Text="校验位：" Style="{StaticResource Label}"/>
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="{x:Static res:Strings.Parity}" Style="{StaticResource Label}"/>
                         <ComboBox Grid.Row="6" Grid.Column="1"
                                   ItemsSource="{Binding ParityOptions}"
                                   SelectedItem="{Binding Port2Parity}"
                                   HorizontalAlignment="Stretch"/>
 
-                        <TextBlock Grid.Row="8" Grid.Column="0" Text="停止位：" Style="{StaticResource Label}"/>
+                        <TextBlock Grid.Row="8" Grid.Column="0" Text="{x:Static res:Strings.StopBits}" Style="{StaticResource Label}"/>
                         <ComboBox Grid.Row="8" Grid.Column="1"
                                   ItemsSource="{Binding StopBitsOptions}"
                                   SelectedItem="{Binding Port2StopBits}"
                                   HorizontalAlignment="Stretch"/>
 
                         <StackPanel Grid.Row="10" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center">
-                            <Button Content="打开串口" Width="80" Height="28" Margin="0,0,8,0"
+                            <Button Content="{x:Static res:Strings.OpenPort}" MinWidth="100" Height="32" Margin="0,0,8,0"
                                     Command="{Binding OpenPort2Command}"/>
-                            <Button Content="关闭串口" Width="80" Height="28"
+                            <Button Content="{x:Static res:Strings.ClosePort}" MinWidth="100" Height="32"
                                     Command="{Binding ClosePort2Command}"/>
                         </StackPanel>
                     </Grid>
@@ -195,11 +196,11 @@
         </Grid>
 
         <!-- 刷新按钮 -->
-        <Button Grid.Row="1" Content="刷新端口列表" HorizontalAlignment="Left"
+        <Button Grid.Row="1" Content="{x:Static res:Strings.RefreshPorts}" HorizontalAlignment="Left"
                 Command="{Binding RefreshPortsCommand}" Height="24" Padding="8,2"/>
 
         <!-- 日志区域 -->
-        <Border Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4">
+        <Border Grid.Row="2" BorderThickness="1" CornerRadius="4">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -207,10 +208,10 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="8,6,8,6">
-                    <TextBlock Text="数据转发日志" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
-                    <Button Content="保存日志" Margin="16,0,0,0" Padding="8,2"
+                    <TextBlock Text="{x:Static res:Strings.LogTitle}" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+                    <Button Content="{x:Static res:Strings.SaveLog}" Margin="16,0,0,0" Padding="8,2"
                             Command="{Binding SaveLogCommand}" HorizontalAlignment="Right"/>
-                    <Button Content="清空日志" Margin="8,0,0,0" Padding="8,2"
+                    <Button Content="{x:Static res:Strings.ClearLog}" Margin="8,0,0,0" Padding="8,2"
                             Command="{Binding ClearLogCommand}" HorizontalAlignment="Right"/>
                 </StackPanel>
 
@@ -220,11 +221,11 @@
                           BorderThickness="0">
                     <ListView.View>
                         <GridView>
-                            <GridViewColumn Header="时间" Width="140"
+                            <GridViewColumn Header="{x:Static res:Strings.TimeHeader}" Width="140"
                                             DisplayMemberBinding="{Binding Timestamp, StringFormat=yyyy-MM-dd HH:mm:ss.fff}"/>
-                            <GridViewColumn Header="方向" Width="80"
+                            <GridViewColumn Header="{x:Static res:Strings.DirectionHeader}" Width="80"
                                             DisplayMemberBinding="{Binding Direction}"/>
-                            <GridViewColumn Header="HEX 数据" Width="300"
+                            <GridViewColumn Header="{x:Static res:Strings.HexDataHeader}" Width="300"
                                             DisplayMemberBinding="{Binding DataHex}"/>
                         </GridView>
                     </ListView.View>
@@ -233,7 +234,7 @@
         </Border>
 
         <!-- 状态栏 -->
-        <Border Grid.Row="4" Background="#F0F0F0" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="10,6">
+        <Border Grid.Row="4" BorderThickness="1" CornerRadius="4" Padding="10,6">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -241,17 +242,17 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
-                    <TextBlock Text="串口1 收:" FontWeight="SemiBold"/>
+                    <TextBlock Text="{x:Static res:Strings.Serial1Rx}" FontWeight="SemiBold"/>
                     <TextBlock Text="{Binding BytesReceived1}" Margin="4,0,16,0"/>
-                    <TextBlock Text="发:" FontWeight="SemiBold"/>
+                    <TextBlock Text="{x:Static res:Strings.Serial1Tx}" FontWeight="SemiBold"/>
                     <TextBlock Text="{Binding BytesSent1}" Margin="4,0,32,0"/>
-                    <TextBlock Text="串口2 收:" FontWeight="SemiBold"/>
+                    <TextBlock Text="{x:Static res:Strings.Serial2Rx}" FontWeight="SemiBold"/>
                     <TextBlock Text="{Binding BytesReceived2}" Margin="4,0,16,0"/>
-                    <TextBlock Text="发:" FontWeight="SemiBold"/>
+                    <TextBlock Text="{x:Static res:Strings.Serial2Tx}" FontWeight="SemiBold"/>
                     <TextBlock Text="{Binding BytesSent2}" Margin="4,0,0,0"/>
                 </StackPanel>
 
-                <TextBlock Grid.Column="1" Text="字节" Foreground="Gray"/>
+                <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Bytes}" Foreground="Gray"/>
             </Grid>
         </Border>
     </Grid>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve"><value>串口转发工具 - Com2Com</value></data>
+  <data name="Port1" xml:space="preserve"><value>串口 1</value></data>
+  <data name="Port2" xml:space="preserve"><value>串口 2</value></data>
+  <data name="Port" xml:space="preserve"><value>端口：</value></data>
+  <data name="BaudRate" xml:space="preserve"><value>波特率：</value></data>
+  <data name="DataBits" xml:space="preserve"><value>数据位：</value></data>
+  <data name="Parity" xml:space="preserve"><value>校验位：</value></data>
+  <data name="StopBits" xml:space="preserve"><value>停止位：</value></data>
+  <data name="OpenPort" xml:space="preserve"><value>打开串口</value></data>
+  <data name="ClosePort" xml:space="preserve"><value>关闭串口</value></data>
+  <data name="RefreshPorts" xml:space="preserve"><value>刷新端口列表</value></data>
+  <data name="LogTitle" xml:space="preserve"><value>数据转发日志</value></data>
+  <data name="SaveLog" xml:space="preserve"><value>保存日志</value></data>
+  <data name="ClearLog" xml:space="preserve"><value>清空日志</value></data>
+  <data name="TimeHeader" xml:space="preserve"><value>时间</value></data>
+  <data name="DirectionHeader" xml:space="preserve"><value>方向</value></data>
+  <data name="HexDataHeader" xml:space="preserve"><value>HEX 数据</value></data>
+  <data name="Bytes" xml:space="preserve"><value>字节</value></data>
+  <data name="SaveLogFilter" xml:space="preserve"><value>文本文件 (*.txt)|*.txt|CSV 文件 (*.csv)|*.csv|所有文件 (*.*)|*.*</value></data>
+  <data name="SaveLogError" xml:space="preserve"><value>保存日志失败</value></data>
+  <data name="OpenPortError" xml:space="preserve"><value>打开串口失败</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>错误</value></data>
+  <data name="LogHeaderLine" xml:space="preserve"><value>时间\t方向\tHEX 数据</value></data>
+  <data name="Serial1Rx" xml:space="preserve"><value>串口1 收:</value></data>
+  <data name="Serial1Tx" xml:space="preserve"><value>串口1 发:</value></data>
+  <data name="Serial2Rx" xml:space="preserve"><value>串口2 收:</value></data>
+  <data name="Serial2Tx" xml:space="preserve"><value>串口2 发:</value></data>
+</root>

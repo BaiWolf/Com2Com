@@ -205,7 +205,7 @@ public class MainViewModel : INotifyPropertyChanged
     {
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Filter = "文本文件 (*.txt)|*.txt|CSV 文件 (*.csv)|*.csv|所有文件 (*.*)|*.*",
+            Filter = Strings.SaveLogFilter,
             DefaultExt = ".txt",
             FileName = $"Com2Com_{DateTime.Now:yyyyMMdd_HHmmss}"
         };
@@ -214,7 +214,7 @@ public class MainViewModel : INotifyPropertyChanged
 
         try
         {
-            var lines = new List<string> { "时间\t方向\tHEX 数据\tASCII 数据" };
+            var lines = new List<string> { Strings.LogHeaderLine + "\tASCII 数据" };
             foreach (var entry in LogEntries)
             {
                 lines.Add($"{entry.Timestamp:yyyy-MM-dd HH:mm:ss.fff}\t{entry.Direction}\t{entry.DataHex}");
@@ -223,7 +223,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            System.Windows.MessageBox.Show($"保存日志失败: {ex.Message}", "错误",
+            System.Windows.MessageBox.Show($"{Strings.SaveLogError}: {ex.Message}", Strings.ErrorTitle,
                 System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
         }
     }
@@ -236,7 +236,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            System.Windows.MessageBox.Show($"打开串口1失败: {ex.Message}", "错误",
+            System.Windows.MessageBox.Show($"{Strings.OpenPortError}: {ex.Message}", Strings.ErrorTitle,
                 System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
         }
     }
@@ -254,7 +254,7 @@ public class MainViewModel : INotifyPropertyChanged
         }
         catch (Exception ex)
         {
-            System.Windows.MessageBox.Show($"打开串口2失败: {ex.Message}", "错误",
+            System.Windows.MessageBox.Show($"{Strings.OpenPortError}: {ex.Message}", Strings.ErrorTitle,
                 System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
         }
     }
