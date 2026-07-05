@@ -1,0 +1,258 @@
+<Window x:Class="Com2Com.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Com2Com.ViewModels"
+        mc:Ignorable="d"
+        Title="串口转发工具 - Com2Com" Height="650" Width="900"
+        WindowStartupLocation="CenterScreen"
+        Icon="/Com2Com;component/com2comIco.ico">
+    <Window.Resources>
+        <Style x:Key="SectionHeader" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="5"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 串口配置区域 -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 串口1配置 -->
+            <Border Grid.Column="0" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Ellipse Width="12" Height="12" Margin="0,0,8,0">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill" Value="Gray"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPort1Connected}" Value="True">
+                                            <Setter Property="Fill" Value="Green"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                        <TextBlock Text="串口 1" FontWeight="Bold" FontSize="14"/>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="端口：" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1"
+                                  ItemsSource="{Binding AvailablePorts}"
+                                  SelectedItem="{Binding Port1Config.PortName}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="波特率：" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="2" Grid.Column="1"
+                                  ItemsSource="{Binding BaudRates}"
+                                  SelectedItem="{Binding Port1Config.BaudRate}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="数据位：" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="4" Grid.Column="1"
+                                  ItemsSource="{Binding DataBitsOptions}"
+                                  SelectedItem="{Binding Port1Config.DataBits}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="校验位：" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="6" Grid.Column="1"
+                                  ItemsSource="{Binding ParityOptions}"
+                                  SelectedItem="{Binding Port1Parity}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="8" Grid.Column="0" Text="停止位：" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="8" Grid.Column="1"
+                                  ItemsSource="{Binding StopBitsOptions}"
+                                  SelectedItem="{Binding Port1StopBits}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <StackPanel Grid.Row="10" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Content="打开串口" Width="80" Height="28" Margin="0,0,8,0"
+                                    Command="{Binding OpenPort1Command}"/>
+                            <Button Content="关闭串口" Width="80" Height="28"
+                                    Command="{Binding ClosePort1Command}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 串口2配置 -->
+            <Border Grid.Column="2" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Ellipse Width="12" Height="12" Margin="0,0,8,0">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill" Value="Gray"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPort2Connected}" Value="True">
+                                            <Setter Property="Fill" Value="Green"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                        <TextBlock Text="串口 2" FontWeight="Bold" FontSize="14"/>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="端口：" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1"
+                                  ItemsSource="{Binding AvailablePorts}"
+                                  SelectedItem="{Binding Port2Config.PortName}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="波特率：" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="2" Grid.Column="1"
+                                  ItemsSource="{Binding BaudRates}"
+                                  SelectedItem="{Binding Port2Config.BaudRate}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="数据位：" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="4" Grid.Column="1"
+                                  ItemsSource="{Binding DataBitsOptions}"
+                                  SelectedItem="{Binding Port2Config.DataBits}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="校验位：" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="6" Grid.Column="1"
+                                  ItemsSource="{Binding ParityOptions}"
+                                  SelectedItem="{Binding Port2Parity}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="8" Grid.Column="0" Text="停止位：" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="8" Grid.Column="1"
+                                  ItemsSource="{Binding StopBitsOptions}"
+                                  SelectedItem="{Binding Port2StopBits}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <StackPanel Grid.Row="10" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Content="打开串口" Width="80" Height="28" Margin="0,0,8,0"
+                                    Command="{Binding OpenPort2Command}"/>
+                            <Button Content="关闭串口" Width="80" Height="28"
+                                    Command="{Binding ClosePort2Command}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- 刷新按钮 -->
+        <Button Grid.Row="1" Content="刷新端口列表" HorizontalAlignment="Left"
+                Command="{Binding RefreshPortsCommand}" Height="24" Padding="8,2"/>
+
+        <!-- 日志区域 -->
+        <Border Grid.Row="2" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="8,6,8,6">
+                    <TextBlock Text="数据转发日志" FontWeight="Bold" FontSize="13" VerticalAlignment="Center"/>
+                    <Button Content="保存日志" Margin="16,0,0,0" Padding="8,2"
+                            Command="{Binding SaveLogCommand}" HorizontalAlignment="Right"/>
+                    <Button Content="清空日志" Margin="8,0,0,0" Padding="8,2"
+                            Command="{Binding ClearLogCommand}" HorizontalAlignment="Right"/>
+                </StackPanel>
+
+                <ListView Grid.Row="1" x:Name="LogListView"
+                          ItemsSource="{Binding LogEntries}"
+                          Margin="4,0,4,4"
+                          BorderThickness="0">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="时间" Width="140"
+                                            DisplayMemberBinding="{Binding Timestamp, StringFormat=yyyy-MM-dd HH:mm:ss.fff}"/>
+                            <GridViewColumn Header="方向" Width="80"
+                                            DisplayMemberBinding="{Binding Direction}"/>
+                            <GridViewColumn Header="HEX 数据" Width="300"
+                                            DisplayMemberBinding="{Binding DataHex}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </Grid>
+        </Border>
+
+        <!-- 状态栏 -->
+        <Border Grid.Row="4" Background="#F0F0F0" BorderBrush="#CCCCCC" BorderThickness="1" CornerRadius="4" Padding="10,6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="串口1 收:" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding BytesReceived1}" Margin="4,0,16,0"/>
+                    <TextBlock Text="发:" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding BytesSent1}" Margin="4,0,32,0"/>
+                    <TextBlock Text="串口2 收:" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding BytesReceived2}" Margin="4,0,16,0"/>
+                    <TextBlock Text="发:" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding BytesSent2}" Margin="4,0,0,0"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1" Text="字节" Foreground="Gray"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
