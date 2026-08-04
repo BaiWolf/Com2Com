@@ -48,4 +48,7 @@ public static class Strings
     public static string Serial1Tx => ResourceManager.GetString("Serial1Tx", CultureInfo.CurrentUICulture) ?? "";
     public static string Serial2Rx => ResourceManager.GetString("Serial2Rx", CultureInfo.CurrentUICulture) ?? "";
     public static string Serial2Tx => ResourceManager.GetString("Serial2Tx", CultureInfo.CurrentUICulture) ?? "";
+    public static string Port3 => ResourceManager.GetString("Port3", CultureInfo.CurrentUICulture) ?? "";
+    public static string Serial3Rx => ResourceManager.GetString("Serial3Rx", CultureInfo.CurrentUICulture) ?? "";
+    public static string Serial3Tx => ResourceManager.GetString("Serial3Tx", CultureInfo.CurrentUICulture) ?? "";
 }

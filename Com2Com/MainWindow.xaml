@@ -6,7 +6,7 @@
         xmlns:vm="clr-namespace:Com2Com.ViewModels"
         xmlns:res="clr-namespace:Com2Com"
         mc:Ignorable="d"
-        Title="" Height="650" Width="900"
+        Title="" Height="650" Width="1200"
         WindowStartupLocation="CenterScreen"
         Icon="/Com2Com;component/com2comIco.ico">
     <Window.Resources>
@@ -33,6 +33,8 @@
         <!-- 串口配置区域 -->
         <Grid Grid.Row="0">
             <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="5"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="5"/>
                 <ColumnDefinition Width="*"/>
@@ -193,6 +195,84 @@
                     </Grid>
                 </StackPanel>
             </Border>
+
+            <!-- 串口3配置 -->
+            <Border Grid.Column="4" BorderThickness="1" CornerRadius="4" Padding="10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Ellipse Width="12" Height="12" Margin="0,0,8,0">
+                            <Ellipse.Style>
+                                <Style TargetType="Ellipse">
+                                    <Setter Property="Fill" Value="Gray"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsPort3Connected}" Value="True">
+                                            <Setter Property="Fill" Value="Green"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Ellipse.Style>
+                        </Ellipse>
+                        <TextBlock Text="{x:Static res:Strings.Port3}" FontWeight="Bold" FontSize="14"/>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="6"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{x:Static res:Strings.Port}" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="0" Grid.Column="1"
+                                  ItemsSource="{Binding AvailablePorts}"
+                                  SelectedItem="{Binding Port3Config.PortName}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="{x:Static res:Strings.BaudRate}" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="2" Grid.Column="1"
+                                  ItemsSource="{Binding BaudRates}"
+                                  SelectedItem="{Binding Port3Config.BaudRate}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="{x:Static res:Strings.DataBits}" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="4" Grid.Column="1"
+                                  ItemsSource="{Binding DataBitsOptions}"
+                                  SelectedItem="{Binding Port3Config.DataBits}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="6" Grid.Column="0" Text="{x:Static res:Strings.Parity}" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="6" Grid.Column="1"
+                                  ItemsSource="{Binding ParityOptions}"
+                                  SelectedItem="{Binding Port3Parity}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <TextBlock Grid.Row="8" Grid.Column="0" Text="{x:Static res:Strings.StopBits}" Style="{StaticResource Label}"/>
+                        <ComboBox Grid.Row="8" Grid.Column="1"
+                                  ItemsSource="{Binding StopBitsOptions}"
+                                  SelectedItem="{Binding Port3StopBits}"
+                                  HorizontalAlignment="Stretch"/>
+
+                        <StackPanel Grid.Row="10" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Content="{x:Static res:Strings.OpenPort}" MinWidth="100" Height="32" Margin="0,0,8,0"
+                                    Command="{Binding OpenPort3Command}"/>
+                            <Button Content="{x:Static res:Strings.ClosePort}" MinWidth="100" Height="32"
+                                    Command="{Binding ClosePort3Command}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
         </Grid>
 
         <!-- 刷新按钮 -->
@@ -249,7 +329,11 @@
                     <TextBlock Text="{x:Static res:Strings.Serial2Rx}" FontWeight="SemiBold"/>
                     <TextBlock Text="{Binding BytesReceived2}" Margin="4,0,16,0"/>
                     <TextBlock Text="{x:Static res:Strings.Serial2Tx}" FontWeight="SemiBold"/>
-                    <TextBlock Text="{Binding BytesSent2}" Margin="4,0,0,0"/>
+                    <TextBlock Text="{Binding BytesSent2}" Margin="4,0,32,0"/>
+                    <TextBlock Text="{x:Static res:Strings.Serial3Rx}" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding BytesReceived3}" Margin="4,0,16,0"/>
+                    <TextBlock Text="{x:Static res:Strings.Serial3Tx}" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding BytesSent3}" Margin="4,0,0,0"/>
                 </StackPanel>
 
                 <TextBlock Grid.Column="1" Text="{x:Static res:Strings.Bytes}" Foreground="Gray"/>

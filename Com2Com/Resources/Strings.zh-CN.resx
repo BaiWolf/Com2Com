@@ -66,4 +66,7 @@
   <data name="Serial1Tx" xml:space="preserve"><value>串口1 发:</value></data>
   <data name="Serial2Rx" xml:space="preserve"><value>串口2 收:</value></data>
   <data name="Serial2Tx" xml:space="preserve"><value>串口2 发:</value></data>
+  <data name="Port3" xml:space="preserve"><value>串口 3</value></data>
+  <data name="Serial3Rx" xml:space="preserve"><value>串口3 收:</value></data>
+  <data name="Serial3Tx" xml:space="preserve"><value>串口3 发:</value></data>
 </root>

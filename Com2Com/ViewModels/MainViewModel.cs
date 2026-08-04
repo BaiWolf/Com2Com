@@ -36,19 +36,24 @@ public class MainViewModel : INotifyPropertyChanged
 {
     private readonly SerialPortManager _port1Manager = new();
     private readonly SerialPortManager _port2Manager = new();
+    private readonly SerialPortManager _port3Manager = new();
 
     // Data buffering for merging rapid fragments into one log line
     private readonly List<byte> _port1Buffer = new();
     private readonly List<byte> _port2Buffer = new();
+    private readonly List<byte> _port3Buffer = new();
     private readonly DispatcherTimer _port1BufferTimer;
     private readonly DispatcherTimer _port2BufferTimer;
+    private readonly DispatcherTimer _port3BufferTimer;
     private string _port1Direction = string.Empty;
     private string _port2Direction = string.Empty;
+    private string _port3Direction = string.Empty;
 
     public Action? ScrollLogToEnd { get; set; }
 
     public SerialPortConfig Port1Config { get; set; } = new();
     public SerialPortConfig Port2Config { get; set; } = new();
+    public SerialPortConfig Port3Config { get; set; } = new();
 
     public ObservableCollection<string> AvailablePorts { get; } = new();
     public ObservableCollection<int> BaudRates { get; } = new()
@@ -72,6 +77,13 @@ public class MainViewModel : INotifyPropertyChanged
     {
         get => _isPort2Connected;
         set { _isPort2Connected = value; OnPropertyChanged(); }
+    }
+
+    private bool _isPort3Connected;
+    public bool IsPort3Connected
+    {
+        get => _isPort3Connected;
+        set { _isPort3Connected = value; OnPropertyChanged(); }
     }
 
     private long _bytesSent1;
@@ -100,6 +112,20 @@ public class MainViewModel : INotifyPropertyChanged
     {
         get => _bytesReceived2;
         set { _bytesReceived2 = value; OnPropertyChanged(); }
+    }
+
+    private long _bytesSent3;
+    public long BytesSent3
+    {
+        get => _bytesSent3;
+        set { _bytesSent3 = value; OnPropertyChanged(); }
+    }
+
+    private long _bytesReceived3;
+    public long BytesReceived3
+    {
+        get => _bytesReceived3;
+        set { _bytesReceived3 = value; OnPropertyChanged(); }
     }
 
     public string Port1Parity
@@ -146,10 +172,34 @@ public class MainViewModel : INotifyPropertyChanged
         }
     }
 
+    public string Port3Parity
+    {
+        get => Port3Config.Parity.ToString();
+        set
+        {
+            if (Enum.TryParse<Parity>(value, out var p))
+                Port3Config.Parity = p;
+            OnPropertyChanged();
+        }
+    }
+
+    public string Port3StopBits
+    {
+        get => Port3Config.StopBits.ToString();
+        set
+        {
+            if (Enum.TryParse<StopBits>(value, out var s))
+                Port3Config.StopBits = s;
+            OnPropertyChanged();
+        }
+    }
+
     public ICommand OpenPort1Command { get; }
     public ICommand ClosePort1Command { get; }
     public ICommand OpenPort2Command { get; }
     public ICommand ClosePort2Command { get; }
+    public ICommand OpenPort3Command { get; }
+    public ICommand ClosePort3Command { get; }
     public ICommand RefreshPortsCommand { get; }
     public ICommand ClearLogCommand { get; }
     public ICommand SaveLogCommand { get; }
@@ -170,10 +220,19 @@ public class MainViewModel : INotifyPropertyChanged
             FlushBuffer(_port2Buffer, _port2Direction);
         };
 
+        _port3BufferTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+        _port3BufferTimer.Tick += (_, _) =>
+        {
+            _port3BufferTimer.Stop();
+            FlushBuffer(_port3Buffer, _port3Direction);
+        };
+
         OpenPort1Command = new RelayCommand(_ => OpenPort1(), _ => !IsPort1Connected);
         ClosePort1Command = new RelayCommand(_ => ClosePort1(), _ => IsPort1Connected);
         OpenPort2Command = new RelayCommand(_ => OpenPort2(), _ => !IsPort2Connected);
         ClosePort2Command = new RelayCommand(_ => ClosePort2(), _ => IsPort2Connected);
+        OpenPort3Command = new RelayCommand(_ => OpenPort3(), _ => !IsPort3Connected);
+        ClosePort3Command = new RelayCommand(_ => ClosePort3(), _ => IsPort3Connected);
         RefreshPortsCommand = new RelayCommand(_ => RefreshPorts());
         ClearLogCommand = new RelayCommand(_ => LogEntries.Clear());
         SaveLogCommand = new RelayCommand(_ => SaveLog(), _ => LogEntries.Count > 0);
@@ -184,12 +243,17 @@ public class MainViewModel : INotifyPropertyChanged
         _port2Manager.DataReceived += OnPort2DataReceived;
         _port2Manager.StatusChanged += (_, _) => IsPort2Connected = _port2Manager.IsConnected;
 
+        _port3Manager.DataReceived += OnPort3DataReceived;
+        _port3Manager.StatusChanged += (_, _) => IsPort3Connected = _port3Manager.IsConnected;
+
         RefreshPorts();
 
         if (AvailablePorts.Count > 0)
             Port1Config.PortName = AvailablePorts[0];
         if (AvailablePorts.Count > 1)
             Port2Config.PortName = AvailablePorts[1];
+        if (AvailablePorts.Count > 2)
+            Port3Config.PortName = AvailablePorts[2];
     }
 
     private void RefreshPorts()
@@ -264,6 +328,24 @@ public class MainViewModel : INotifyPropertyChanged
         _port2Manager.Close();
     }
 
+    private void OpenPort3()
+    {
+        try
+        {
+            _port3Manager.Open(Port3Config);
+        }
+        catch (Exception ex)
+        {
+            System.Windows.MessageBox.Show($"{Strings.OpenPortError}: {ex.Message}", Strings.ErrorTitle,
+                System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
+        }
+    }
+
+    private void ClosePort3()
+    {
+        _port3Manager.Close();
+    }
+
     private void OnPort1DataReceived(object? sender, DataReceivedEventArgs e)
     {
         BytesReceived1 += e.Data.Length;
@@ -274,9 +356,17 @@ public class MainViewModel : INotifyPropertyChanged
             BytesSent2 += e.Data.Length;
         }
 
+        if (_port3Manager.IsConnected)
+        {
+            _port3Manager.Send(e.Data);
+            BytesSent3 += e.Data.Length;
+        }
+
         lock (_port1Buffer)
         {
-            _port1Direction = $"{Port1Config.PortName}→{Port2Config.PortName}";
+            var targets = new List<string> { Port2Config.PortName };
+            if (_port3Manager.IsConnected) targets.Add(Port3Config.PortName);
+            _port1Direction = $"{Port1Config.PortName}→{string.Join(",", targets)}";
             _port1Buffer.AddRange(e.Data);
             _port1BufferTimer.Stop();
             _port1BufferTimer.Start();
@@ -299,6 +389,25 @@ public class MainViewModel : INotifyPropertyChanged
             _port2Buffer.AddRange(e.Data);
             _port2BufferTimer.Stop();
             _port2BufferTimer.Start();
+        }
+    }
+
+    private void OnPort3DataReceived(object? sender, DataReceivedEventArgs e)
+    {
+        BytesReceived3 += e.Data.Length;
+
+        if (_port1Manager.IsConnected)
+        {
+            _port1Manager.Send(e.Data);
+            BytesSent1 += e.Data.Length;
+        }
+
+        lock (_port3Buffer)
+        {
+            _port3Direction = $"{Port3Config.PortName}→{Port1Config.PortName}";
+            _port3Buffer.AddRange(e.Data);
+            _port3BufferTimer.Stop();
+            _port3BufferTimer.Start();
         }
     }
 

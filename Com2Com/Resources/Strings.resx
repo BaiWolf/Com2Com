@@ -66,4 +66,7 @@
   <data name="Serial1Tx" xml:space="preserve"><value>Serial1 Tx:</value></data>
   <data name="Serial2Rx" xml:space="preserve"><value>Serial2 Rx:</value></data>
   <data name="Serial2Tx" xml:space="preserve"><value>Serial2 Tx:</value></data>
+  <data name="Port3" xml:space="preserve"><value>Serial Port 3</value></data>
+  <data name="Serial3Rx" xml:space="preserve"><value>Serial3 Rx:</value></data>
+  <data name="Serial3Tx" xml:space="preserve"><value>Serial3 Tx:</value></data>
 </root>
